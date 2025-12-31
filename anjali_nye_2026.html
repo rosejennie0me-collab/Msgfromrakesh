@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>✨ A New Year Surprise ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+.box{
+  max-width:520px;
+  margin:auto;
+  background:rgba(0,0,0,.45);
+  padding:25px;
+  border-radius:16px;
+  box-shadow:0 0 30px rgba(255,255,255,.15);
+  animation: fadeIn 1s;
+}
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px)}
+  to{opacity:1; transform:translateY(0)}
+}
+.btn{
+  padding:12px 22px;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+  margin:10px;
+  background:#ffcc70;
+  color:#000;
+}
+.btn:hover{transform:scale(1.05);}
+input{
+  padding:12px;
+  border-radius:20px;
+  border:none;
+  width:80%;
+  text-align:center;
+  font-size:16px;
+}
+.hidden{display:none;}
+.heart{color:#ff6b81;font-size:22px;}
+.gift{
+  font-size:80px;
+  cursor:pointer;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+
+<h2>🎆 New Year Mystery 🎆</h2>
+<p>Ek chhota sa surprise tumhare liye 💫</p>
+<button class="btn" onclick="start()">Start</button>
+
+<!-- STEP 1 -->
+<div id="step1" class="hidden">
+<h3>Puzzle 1 🔐</h3>
+<p>Apna naam sahi se likho 😉</p>
+<input id="nameInput" placeholder="Your name">
+<br>
+<button class="btn" onclick="checkName()">Submit</button>
+<p id="msg1"></p>
+</div>
+
+<!-- QUESTION -->
+<div id="likeQ" class="hidden">
+<h3>💭 Ek Question</h3>
+<p>Kya tum <b>Rakesh</b> ko like karti ho? 💖</p>
+<button class="btn" onclick="likeYes()">YES</button>
+<button class="btn" onclick="likeNo()">NO</button>
+<p id="likeMsg"></p>
+</div>
+
+<!-- STEP 2 -->
+<div id="step2" class="hidden">
+<h3>Puzzle 2 🧩</h3>
+<p>New Year after 2025 kya hota hai? 😄</p>
+<input id="yearInput" placeholder="Enter year">
+<br>
+<button class="btn" onclick="checkYear()">Submit</button>
+<p id="msg2"></p>
+</div>
+
+<!-- GIFT -->
+<div id="giftBox" class="hidden">
+<h2>🎁 Ek Aakhri Surprise</h2>
+<p>Gift box par tap karo ✨</p>
+<div class="gift" onclick="openGift()">🎁</div>
+</div>
+
+<!-- FINAL MESSAGE -->
+<div id="final" class="hidden">
+<h2>✨ Message For You ✨</h2>
+<p style="line-height:1.7;">
+Anjali,<br><br>
+Happy New Year 2026 ✨<br>
+Hum zyada time se connect nahi rahe,  
+par jitni bhi baat hui wo hamesha positive lagi 😊<br><br>
+
+Bas yahi wish hai ki 2026 tumhare liye peaceful,  
+happy aur growth-filled ho 🌿  
+No pressure, no expectations —  
+sirf good vibes aur genuine moments 💫<br><br>
+
+Thanks for being you ❤️<br><br>
+— <b>Rakesh</b>
+</p>
+</div>
+
+</div>
+
+<script>
+function start(){
+ document.getElementById("step1").classList.remove("hidden");
+}
+
+function checkName(){
+ let val=document.getElementById("nameInput").value.trim().toLowerCase();
+ if(val==="anjali"){
+  document.getElementById("msg1").innerHTML="Perfect 😌";
+  document.getElementById("likeQ").classList.remove("hidden");
+ } else {
+  document.getElementById("msg1").innerHTML="Try again 😄";
+ }
+}
+
+function likeYes(){
+ document.getElementById("likeMsg").innerHTML="That made me smile 💖";
+ document.getElementById("step2").classList.remove("hidden");
+}
+
+function likeNo(){
+ document.getElementById("likeMsg").innerHTML=
+ "Koi baat nahi 😊<br>Par agar kabhi thoda sa bhi pyar ya care tha,<br>to ek baar YES pe click karna 💛";
+}
+
+function checkYear(){
+ let val=document.getElementById("yearInput").value.trim();
+ if(val==="2026"){
+  document.getElementById("msg2").innerHTML="You did it 🎉";
+  document.getElementById("giftBox").classList.remove("hidden");
+ } else {
+  document.getElementById("msg2").innerHTML="Almost 😜";
+ }
+}
+
+function openGift(){
+ document.getElementById("final").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
